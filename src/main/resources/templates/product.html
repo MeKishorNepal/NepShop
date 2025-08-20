@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base::layout(~{::section})}">
+
+<head>
+	<meta charset="ISO-8859-1">
+	<title>Insert title here</title>
+
+
+
+</head>
+
+<body>
+
+	<section>
+		<div class="container-fluid bg-rgb p-5 mt-5">
+			<!-- Search and Sort Forms Above Products -->
+			<div class="row">
+				<!-- Search Form (Column 1) -->
+				<div class="col-md-8 offset-md-2">
+					<form action="/products" method="get">
+						<div class="input-group">
+							<input type="text" class="form-control" name="ch">
+							<button class="btn btn-light text-dark ms-3 col-md-2">
+								<i class="fa-solid fa-magnifying-glass"></i> Search
+							</button>
+						</div>
+					</form>
+				</div>
+
+				<!-- Sort By Form (Column 2) -->
+				<div class="col-md-2">
+					<form action="/products" method="get">
+						<div class="input-group">
+							<select name="sort" class="form-select">
+								<option value="">Sort By</option>
+								<option value="price_asc" th:selected="${param.sort == 'price_asc'}">Price: Low
+									to High</option>
+								<option value="price_desc" th:selected="${param.sort == 'price_desc'}">Price:
+									High to Low</option>
+								<option value="title_asc" th:selected="${param.sort == 'title_asc'}">Title: A to
+									Z</option>
+								<option value="title_desc" th:selected="${param.sort == 'title_desc'}">Title: Z
+									to A</option>
+							</select>
+							<button class="btn btn-light text-dark ms-3">Sort</button>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+
+		<div class="container-fluid mt-1">
+			<div class="row">
+				<div class="col-md-2 p-0">
+					<div class="shadow-sm p-0 mb-5 bg-body rounded">
+						<div class="card-body" style="background-color: #ffcccb; border-radius: 10px;">
+							<!-- Category List -->
+							<div class="list-group">
+								<p class="fs-5">Category</p>
+								<a href="/products" th:classappend="${paramValue==''} ? 'active':''"
+									class="list-group-item list-group-item-action">All</a> <a
+									th:each="c : ${categories}" th:href="@{'/products?category=' + ${c.name}}"
+									th:classappend="${paramValue==c.name} ? 'active':''"
+									class="list-group-item list-group-item-action">[[${c.name}]]</a>
+
+								<!-- Subcategory List -->
+								<div th:if="${paramValue != ''}">
+									<p class="fs-6 mt-3">Subcategory</p>
+									<a th:each="sc : ${subCategories}"
+										th:href="@{'/products?category=' + ${paramValue} + '&subCategory=' + ${sc.name}}"
+										th:classappend="${subCategoryValue == sc.name} ? 'active' : ''"
+										class="list-group-item list-group-item-action">[[${sc.name}]]</a>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="col-md-10" style="background-color: black; padding: 20px; border-radius: 10px;">
+					<div class="card custom-card mt-8" style="background-color: #ffcccb; border-radius: 10px;">
+						<div class="card-body">
+							<p class="fs-4 text-center">Products</p>
+							<div class="row">
+
+								<th:block th:if="${productsSize>0}">
+									<div class="col-md-3" th:each="p:${products}">
+										<div class="product-card " style="height: auto;">
+
+											<div class="image">
+												<img th:src="@{'img/product_img/' + ${p.image}}" >
+											</div>
+											<div class="content">
+												<div class="title">
+													<h1 class="">[[${p.title}]]</h1>
+												</div>
+
+												<div class="prices">
+													<p>[[${p.discountPrice}]]</p>
+													<p class="Stroke">[[${p.price}]]</p>
+												</div>
+												<a th:href="@{'/product/'+${p.id}}"
+													class="btn btn-primary col-md-8 offset-md-2 ">Explore</a>
+											</div>
+										</div>
+									</div>
+								</th:block>
+
+								<th:block th:unless="${productsSize>0}">
+									<p class="fs-4 text-center mt-4 text-danger">Product not
+										available</p>
+								</th:block>
+
+							</div>
+						</div>
+
+						<!--Start pagination-->
+						<div class="row">
+							<div class="col-md-4 mt-2 text-dark">Total Products :
+								[[${totalElements}]]</div>
+							<div class="col-md-6 mt-3">
+								<th:block th:if="${productsSize>0}">
+									<nav aria-label="Page navigation example">
+										<ul class="pagination">
+											<li class="page-item" th:classappend="${isFirst} ? 'disabled' : ''"><a
+													class="page-link" th:href="@{'/products?pageNo='+${pageNo-1}}"
+													aria-label="Previous"> <span aria-hidden="true">Previous</span>
+												</a></li>
+
+											<li th:each="i:${#numbers.sequence(1,totalPages)}" class="page-item"
+												th:classappend="${pageNo+1==i}?'active':''"><a class="page-link"
+													th:href="@{'/products?pageNo='+${i-1}}">[[${i}]]</a>
+											</li>
+
+											<li class="page-item" th:classappend="${isLast} ? 'disabled' : ''"><a
+													class="page-link" th:href="@{'/products?pageNo='+${pageNo+1}}"
+													aria-label="Next"> <span aria-hidden="true">Next</span>
+												</a></li>
+										</ul>
+									</nav>
+								</th:block>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+</body>
+
+</html>

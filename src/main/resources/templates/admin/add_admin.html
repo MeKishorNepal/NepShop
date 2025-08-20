@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base::layout(~{::section})}">
+
+<head>
+	<meta charset="ISO-8859-1">
+	<title>Insert title here</title>
+</head>
+
+<body>
+	<section>
+		<div class="container mt-5 p-5 ">
+			<div class="row">
+				<!-- This grid for image -->
+				<!-- <div class="col-md-6 p-5">
+					<img alt="" src="/img/forRegister.png" width="110%"
+						height="420px">
+				</div> -->
+				<!-- This grid for login page  -->
+				<div class="col-md-7 p-5 offset-md-2"
+					style="background-color:#87CEEB; padding: 20px; border-radius: 10px;">
+					<!-- <div class="half-black"> -->
+					<!-- <div class="wrapperR"> -->
+
+					<div class="text-dark">
+						<h2 style="text-align: center;">
+							Welcome To
+						</h2>
+						<form action="/admin/save-admin" method="post" enctype="multipart/form-data"
+							id="adminPageValidation" novalidate>
+							<h1 class="text-center">Add Admin Page😊</h1>
+
+							<th:block th:if="${session.succMsg}">
+								<p class="text-primary  text-center fw-bold">[[${session.succMsg}]]</p>
+								<th:block th:text="${@commonServiceImpl.removeSessionMessage()}"></th:block>
+							</th:block>
+
+							<th:block th:if="${session.errorMsg}">
+								<p class="text-danger fw-bold">[[${session.errorMsg}]]</p>
+								<th:block th:text="${@commonServiceImpl.removeSessionMessage()}"></th:block>
+							</th:block>
+							<div class="row">
+								<div class="col ">
+									<div class="input-box ">
+										<input type="text" placeholder="Full Name" name="name" required>
+										<i class="fa-solid fa-user"></i>
+									</div>
+								</div>
+							</div>
+
+							<div class="row">
+								<div class="col">
+									<div class="input-box ">
+										<input type="text" placeholder="Email" name="email" required>
+										<i class="fa-solid fa-envelope"></i>
+									</div>
+								</div>
+							</div>
+
+
+							<div class="row ">
+								<div class="col">
+									<div class="input-box">
+										<input type="number" placeholder="Mobile Number" name="mobileNumber" required>
+										<i class="fa-solid fa-phone"></i>
+									</div>
+								</div>
+
+
+								<div class="col">
+									<div class="input-box">
+										<input type="text" placeholder="Address" name="address" required> <i
+											class="fa-solid fa-location-dot"></i>
+									</div>
+								</div>
+							</div>
+
+							<div class="row">
+								<div class="col">
+									<div class="input-box">
+										<input type="password" placeholder="Password" name="password" id="pass"
+											required> <i class="fa-solid fa-lock"></i>
+									</div>
+								</div>
+
+								<div class="col">
+									<div class="input-box">
+										<input type="password" placeholder="Confirm Password" name="cpassword" required>
+										<i class="fa-solid fa-lock"></i>
+									</div>
+								</div>
+							</div>
+
+							<div class="mb-3">
+								<input type="file" placeholder="Profile image" name="img" class="form-control" required>
+							</div>
+
+
+
+
+
+							<button type="submit" class="btnn">Add Admin</button>
+							<div class="register-link">
+
+							</div>
+						</form>
+					</div>
+
+				</div>
+
+			</div>
+		</div>
+
+
+	</section>
+</body>
+
+</html>

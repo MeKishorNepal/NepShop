@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base::layout(~{::section})}">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Favorites</title>
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+	<style>
+		body {
+			font-family: Arial, sans-serif;
+			background-color: #f4f4f4;
+			margin: 0;
+			padding: 0;
+		}
+
+		.container {
+			max-width: 1200px;
+			margin: 0 auto;
+			padding: 20px;
+		}
+
+		.favorites-header {
+			text-align: center;
+			margin: 30px 0;
+		}
+
+		.favorites-header h1 {
+			color: #333;
+		}
+
+		.product-cardd {
+			display: flex;
+			justify-content: space-between;
+			background-color: #fff;
+			border-radius: 8px;
+			box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+			margin-bottom: 20px;
+			padding: 20px;
+		}
+
+		.product-info {
+			display: flex;
+		}
+
+		.product-info img {
+			width: 100px;
+			height: 100px;
+			object-fit: cover;
+			border-radius: 8px;
+		}
+
+		.product-details {
+			margin-left: 20px;
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+		}
+
+		.product-details h5 {
+			margin: 0;
+			color: #333;
+			font-size: 18px;
+			font-weight: bold;
+		}
+
+		.product-details p {
+			color: #777;
+			font-size: 14px;
+		}
+
+		.product-details .price {
+			font-size: 16px;
+			color: #28a745;
+			font-weight: bold;
+		}
+
+		.remove-btn {
+			align-self: center;
+			background-color: #dc3545;
+			color: white;
+			border: none;
+			padding: 10px;
+			border-radius: 5px;
+			cursor: pointer;
+			font-size: 14px;
+		}
+
+		.remove-btn:hover {
+			background-color: #c82333;
+		}
+	</style>
+</head>
+
+<body style="display: flex; flex-direction: column; min-height: 100vh;">
+
+	<section>
+		<div class="container">
+			<div class="favorites-header ">
+				<h1 class="text-dark">Your Favorite Products</h1>
+			</div>
+
+			<!-- Loop through the favorite products here -->
+			<div class="container">
+				
+
+				<div class="product-list">
+					<!-- Loop through the favorites list -->
+					<!-- Container for each product -->
+					<div th:each="product : ${favorites}" class="product-cardd" th:id="'product-' + ${product.id}">
+						<img th:src="@{${product.image}}" alt="Product Image">
+						<div class="product-details">
+							<h3 th:text="${product.title}">Product Name</h3>
+							<p th:text="${product.description}">Product Description</p>
+							<p class="price" th:text="'Rs. ' + ${product.price}">Rs. 0</p>
+						</div>
+
+						<!-- AJAX Button -->
+						<button class="remove-btn" th:onclick="'removeFromFavorites(' + ${product.id} + ')'">Remove
+							from Favorites</button>
+					</div>
+
+
+					<!-- Repeat the above product card for each favorite product -->
+
+				</div>
+
+			</div>
+		</div>
+	</section>
+</body>
+
+</html>

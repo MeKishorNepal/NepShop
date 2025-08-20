@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{base::layout(~{::section})}">
+<head>
+<meta charset="ISO-8859-1">
+<title>Insert title here</title>
+<style>
+</style>
+
+</head>
+<body>
+
+	<section>
+		<div class="container mt-5 p-5">
+			<div class="row">
+				<a href="/" class="text-decoration-none text-dark"><i class="fa-solid fa-arrow-left fs-3  " ></i></a>
+				<p class="text-center fs-3">My Orders</p>
+
+				<th:block th:if="${session.succMsg}">
+					<p class="text-success  text-center fw-bold">[[${session.succMsg}]]</p>
+					<th:block th:text="${@commonServiceImpl.removeSessionMessage()}"></th:block>
+				</th:block>
+
+				<th:block th:if="${session.errorMsg}">
+					<p class="text-danger fw-bold">[[${session.errorMsg}]]</p>
+					<th:block th:text="${@commonServiceImpl.removeSessionMessage()}"></th:block>
+				</th:block>
+
+
+				<div class="col-md-12 "
+					style="background-color: black; padding: 20px; border-radius: 10px;">
+					<table class="table table-bordered "
+						style="background-color: #87CEEB;">
+						<thead>
+							<tr style="background-color: white;">
+								<th scope="col">Order Id</th>
+								<th scope="col">Date</th>
+								<th scope="col">Payment Type.</th>
+								<th scope="col">Product Details</th>
+								<th scope="col">Price</th>
+								<th scope="col">PaymentStatus</th>
+								<th scope="col">status</th>
+								<th scope="col">Action</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr th:each="o : ${orders}">
+								<th scope="row">[[${o.orderId}]]</th>
+								<td>[[${o.orderDate}]]</td>
+								<td>[[${o.paymentType}]]</td>
+								<td>[[${o.product.title}]]</td>
+								<td>Quantity: [[${o.quantity}]] <br> Price:
+									[[${o.price}]] <br> Total Price: [[${o.quantity *
+									o.price}]]
+								</td>
+								<td>[[${o.PaymentStatus}]]
+								<td>[[${o.status}]]</td>
+								<td>
+									<!-- Show "Cancel" button if status is not "Cancelled" or "Delivered" -->
+									<th:block
+										th:if="${o.status != 'Cancelled' && o.status != 'Delivered'}">
+										<a th:href="@{'/user/update-status?id=' + ${o.id} + '&st=6'}"
+											class="btn btn-sm btn-danger"> Cancel </a>
+									</th:block> <!-- Show "Delete" button and disabled "Cancel" button if status is "Cancelled" or "Delivered" -->
+									<th:block
+										th:if="${o.status == 'Cancelled' || o.status == 'Delivered'}">
+										<a th:href="@{'/user/deleteOrder?id=' + ${o.id} + '&st=5'}"
+											class="btn btn-sm btn-danger"> Delete </a>
+										<a th:href="@{'/user/update-status?id=' + ${o.id} + '&st=6'}"
+											class="btn btn-sm btn-danger disabled"> Cancel </a>
+									</th:block>
+								</td>
+							</tr>
+						</tbody>
+
+
+					</table>
+
+				</div>
+			</div>
+
+
+		</div>
+
+
+
+
+	</section>
+
+
+</body>
+</html>

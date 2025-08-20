@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base::layout(~{::section})}">
+
+<head>
+	<meta charset="ISO-8859-1">
+	<title>Product Details</title>
+</head>
+<script>
+
+
+
+</script>
+
+<body>
+	<section>
+
+		<!-- Product Detail Card Container -->
+		<div class="container card-sh text-dark mt-3"
+			style="margin-top: 70px !important; margin-bottom: 50px; width: 60%; background-color: #ffcccb;">
+
+			<div class="col-md-12 p-5" style="background-color: #87CEEB;">
+
+				<!-- Back to Product List -->
+				<a href="/products" class="text-decoration-none text-dark"> <i class="fa-solid fa-arrow-left fs-3"></i>
+				</a>
+
+				<!-- Flash Messages -->
+				<div class="row">
+					<th:block th:if="${session.succMsg}">
+						<p class="text-primary text-center fw-bold">[[${session.succMsg}]]</p>
+						<th:block th:text="${@commonServiceImpl.removeSessionMessage()}"></th:block>
+					</th:block>
+
+					<th:block th:if="${session.errorMsg}">
+						<p class="text-danger fw-bold">[[${session.errorMsg}]]</p>
+						<th:block th:text="${@commonServiceImpl.removeSessionMessage()}"></th:block>
+					</th:block>
+
+					<!-- Product Image and Size -->
+					<div class="col-md-6 text-end">
+						<img th:src="@{'/img/product_img/' + ${p.image}}" width="340px" height="400px"
+							style="border-radius: 15px;">
+
+						<!-- Size Selector -->
+						<!-- Size Selector: Show only if category is not Electronic, Watch, or Phone -->
+						<th:block th:if="${#strings.toLowerCase(p.category) != 'electronic' and 
+                         #strings.toLowerCase(p.category) != 'watch' and 
+                          #strings.toLowerCase(p.category) != 'phones'}">
+							<div class="mt-5">
+								<select class="form-select w-50" name="size" required>
+									<option value="">Select Size</option>
+									<option th:each="size : ${sizes}" th:value="${size}" th:text="${size}"></option>
+								</select>
+							</div>
+						</th:block>
+
+					</div>
+
+					<!-- Product Info -->
+					<div class="col-md-6">
+
+
+
+						<!-- Favorite Icon -->
+						<div style="position: relative;">
+
+							<!-- Favorite Icon -->
+							<div style="position: absolute; top: 0; right: 0;">
+								<button th:onclick="'addToFavorites(' + ${p.id} + ')'">
+									<i class="fas fa-heart"></i>
+								</button>
+							</div>
+
+
+							<!--   end here  -->
+
+							<p class="fs-3 fw-bold text-primary text-decoration-underline">[[${p.title}]]</p>
+							<p>
+								<span class="fw-bold fs-4 text-white">Description:</span><br>[[${p.description}]]
+							</p>
+							<p>
+								<span class="fw-bold fs-4 text-white">Product Details:</span><br>
+								Status:
+								<th:block th:if="${p.stock > 0}">
+									<span class="badge bg-success">Available</span>
+								</th:block>
+								<th:block th:unless="${p.stock > 0}">
+									<span class="badge bg-warning text-dark">Out of stock</span>
+								</th:block>
+								<br>Category: [[${p.category}]]<br> Policy: 1 day
+								Replacement and Return
+							</p>
+							<p class="fs-5 fw-bold text-white">
+								Price:&nbsp;<i class="fas fa-rupee-sign" style="color: green">.</i>
+								[[${p.discountPrice}]] <span class="fs-5 text-decoration-line-through"
+									style="color: rgb(218, 54, 83);">[[${p.price}]]</span> <span
+									class="fs-6 text-success">[[${p.discount}]]% off</span>
+							</p>
+
+							<!-- Feature Icons -->
+							<div class="row">
+								<div class="col-md-4 text-primary text-center p-2">
+									<i class="fa-solid fa-money-bill-wave fa-2x"></i>
+									<p>Cash On Delivery</p>
+								</div>
+								<div class="col-md-4 text-primary text-center p-2">
+									<i class="fa-solid fa-rotate-left fa-2x"></i>
+									<p>Return Available</p>
+								</div>
+								<div class="col-md-4 text-primary text-center p-2">
+									<i class="fa-solid fa-truck fa-2x"></i>
+									<p>Home Delivery</p>
+								</div>
+							</div>
+
+							<!-- Add to Cart / Buy Now Button -->
+							<th:block th:if="${p.stock > 0}">
+								<th:block th:if="${user == null}">
+									<a href="javascript:void(0)"
+										onclick="alert('Please login to add products to your cart.'); window.location.href='/signin'"
+										class="btn btn-success col-md-5 m-1">Add to Cart</a>
+									<a href="javascript:void(0)"
+										onclick="alert('Please login to purchase the product.'); window.location.href='/signin'"
+										class="btn btn-primary col-md-5 m-1">Buy Now</a>
+								</th:block>
+								<th:block th:if="${user != null}">
+									<th:block th:if="${user.role == 'ROLE_ADMIN' or user.role == 'ROLE_SUPER_ADMIN'}">
+										<a href="javascript:void(0)" class="btn btn-secondary col-md-5 m-1"
+											style="cursor: not-allowed;"
+											onclick="alert('Admins cannot add products to the cart.');">Add
+											to Cart (Disabled)</a>
+										<a href="javascript:void(0)" class="btn btn-secondary col-md-5 m-1"
+											style="cursor: not-allowed;"
+											onclick="alert('Admins cannot purchase products.');">Buy
+											Now (Disabled)</a>
+									</th:block>
+									<th:block
+										th:unless="${user.role == 'ROLE_ADMIN' or user.role == 'ROLE_SUPER_ADMIN'}">
+										<a th:href="@{'/user/addCart?pid=' + ${p.id} + '&uid=' + ${user.id}}"
+											class="btn btn-success col-md-5 m-1">Add to Cart</a>
+										<a th:href="@{'/user/checkout?pid=' + ${p.id} + '&uid=' + ${user.id}}"
+											class="btn btn-primary col-md-5 m-1">Buy Now</a>
+									</th:block>
+								</th:block>
+							</th:block>
+
+							<th:block th:unless="${p.stock > 0}">
+								<a href="javascript:void(0)" class="btn text-dark btn-warning col-md-12" disabled>Out
+									of Stock</a>
+							</th:block>
+
+						</div>
+					</div>
+				</div>
+
+			</div>
+		</div>
+		<!-- End of Product Detail Card Container -->
+
+		<!-- Similar Products Section -->
+		<div class="container p-1 text-center mb-4">
+			<h2 class="text-center text-white mb-4" style="background-color: #0074D9;">Similar Products For You</h2>
+			<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-6 g-4">
+				<div th:each="R : ${recommendedProducts}" class="col">
+					<div class="card shadow-sm border-light rounded" style="background-color: #f1f1f1;">
+						<img th:src="@{'/img/product_img/' + ${R.image}}" class="card-img-top" alt="Product Image"
+							style="height: 200px; object-fit: cover;">
+						<div class="card-body p-2">
+							<h5 class="card-title text-dark"
+								style="font-size: 14px; font-weight: bold; text-overflow: ellipsis; white-space: nowrap; overflow: hidden;">
+								[[${R.title}]]</h5>
+							<p class="card-text text-muted" style="font-size: 12px;">[[${R.discountPrice}]]</p>
+							<a th:href="@{'/product/' + ${R.id}}" class="btn btn-primary mt-auto">Explore Product</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- End Similar Products Section -->
+	</section>
+</body>
+
+</html>

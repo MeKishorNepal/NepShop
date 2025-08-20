@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base::layout(~{::section})}">
+
+<head>
+	<meta charset="ISO-8859-1">
+	<title>Insert title here</title>
+</head>
+
+<body>
+	<section>
+		<div class="container-fluid p-5 mt-5">
+			<div class="row">
+
+				<a href="/admin/" class="text-decoration-none text-dark "><i
+						class="fa-solid fa-arrow-left fs-3  "></i></a>
+				<div class="col-md-3">
+					<div class="card card-sh" style="background-color:#87CEEB;">
+						<div class="card-header text-center ">
+							<p class="fs-4 text-dark">Add Category</p>
+
+
+
+							<th:block th:if="${session.succMsg}">
+								<p class="text-success fw-bold">[[${session.succMsg}]]</p>
+								<th:block th:text="${@commonServiceImpl.removeSessionMessage()}"></th:block>
+							</th:block>
+
+							<th:block th:if="${session.errorMsg}">
+								<p class="text-danger fw-bold">[[${session.errorMsg}]]</p>
+								<th:block th:text="${@commonServiceImpl.removeSessionMessage()}"></th:block>
+							</th:block>
+
+						</div>
+						<div class="card-body">
+
+							<form action="/admin/saveCategory" method="post" enctype="multipart/form-data">
+								<div class="mb-3">
+									<label>Enter Category</label> <input type="text" name="name" class="form-control"
+										required>
+								</div>
+
+								<div class="mb-3">
+									<label>Status</label>
+									<div class="form-check">
+										<input class="form-check-input" type="radio" value="true" name="isActive"
+											id="flexRadioDefault1" checked> <label class="form-check-label"
+											for="flexRadioDefault1">
+											Active </label>
+									</div>
+									<div class="form-check">
+										<input class="form-check-input" type="radio" value="false" name="isActive"
+											id="flexRadioDefault2"> <label class="form-check-label"
+											for="flexRadioDefault2">
+											Inactive </label>
+									</div>
+								</div>
+
+
+								<div class="mb-3">
+									<label>upload Image</label> <input type="file" name="file" required
+										class="form-control">
+								</div>
+								<button class="btn btn-primary col-md-12 mt-2">Submit</button>
+							</form>
+
+						</div>
+					</div>
+				</div>
+				<div class="col-md-8">
+					<div class="card card-sh ">
+						<div class="card-header text-center fs-4 text-dark">Category Details</div>
+						<div class="card-body" style="background-color:#87CEEB;">
+							<table class="table">
+								<thead>
+									<tr>
+										<th scope="col">SN. No</th>
+										<th scope="col">Category</th>
+										<th scope="col">Status</th>
+										<th scope="col">Image</th>
+										<th scope="col">Action</th>
+
+									</tr>
+								</thead>
+								<tbody>
+									<tr th:each="cat,c:${category}">
+										<th scope="row">[[${c.count}]]</th>
+										<td>[[${cat.name}]]</td>
+										<td>[[${cat.isActive}]]</td>
+										<td><img th:src="@{'/img/category_img/'+${cat.imageName}}" width="100px"
+												height="88px"></td>
+										<td><a th:href="@{'/admin/loadEditCategory/'+${cat.id}}"><i
+													class="fa-solid fa-pen-to-square fs-4 mt-4 text-primary "></i></a>
+											<a th:href="@{'/admin/deleteCategory/'+${cat.id}}"><i
+													class="fa-solid fa-trash text-danger fs-4 mt-4"></i></a>
+										</td>
+									</tr>
+
+								</tbody>
+							</table>
+
+							<!--Start pagination  -->
+							<div class="row">
+								<div class="col-md-4 mt-2">Total Category : [[${totalElements}]]</div>
+								<div class="col-md-6 mt-3">
+
+									<nav aria-label="Page navigation example">
+										<ul class="pagination">
+											<li class="page-item" th:classappend="${isFirst} ? 'disabled' : ''"><a
+													class="page-link" th:href="@{'/admin/category?pageNo='+${pageNo-1}}"
+													aria-label="Previous"> <span aria-hidden="true">Previous</span>
+												</a></li>
+
+											<li th:each="i:${#numbers.sequence(1,totalPages)}" class="page-item"
+												th:classappend="${pageNo+1==i}?'active':''">
+												<a class="page-link"
+													th:href="@{'/admin/category?pageNo='+${i-1}}">[[${i}]]</a>
+											</li>
+
+											<li class="page-item" th:classappend="${isLast} ? 'disabled' : ''"><a
+													class="page-link" th:href="@{'/admin/category?pageNo='+${pageNo+1}}"
+													aria-label="Next"> <span aria-hidden="true">Next</span>
+												</a></li>
+										</ul>
+									</nav>
+
+								</div>
+
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+</body>
+
+</html>

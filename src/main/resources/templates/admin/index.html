@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{base::layout(~{::section})}">
+
+<head>
+	<meta charset="ISO-8859-1">
+	<title>Insert title here</title>
+</head>
+
+<body>
+
+	<section>
+		<div class="container p-5">
+			<p class="text-center fs-3 mt-5 text-dark">Admin Dashboard</p>
+			<div class="row p-5" style="background-color: #87CEEB;">
+				<div class="col-md-4 mt-2">
+					<a href="/admin/loadProduct" class="text-decoration-none">
+						<div class="card card-sh">
+							<div class="card-body text-center text-success">
+								<i class="fa-solid fa-circle-plus fs-4"></i>
+								<h4>Add Product</h4>
+
+							</div>
+						</div>
+					</a>
+				</div>
+
+				<div class="col-md-4 mt-2">
+					<a href="/admin/category" class="text-decoration-none">
+						<div class="card card-sh">
+							<div class="card-body text-center text-success">
+								<i class="fa-solid fa-layer-group fs-4"></i>
+								<h4>Add Category</h4>
+
+							</div>
+						</div>
+					</a>
+				</div>
+
+				<div class="col-md-4 mt-2">
+					<a href="/admin/subCategory" class="text-decoration-none">
+						<div class="card card-sh">
+							<div class="card-body text-center text-success">
+								<i class="fa-solid fa-layer-group fs-4"></i>
+								<h4>Add SubCategory</h4>
+
+							</div>
+						</div>
+					</a>
+				</div>
+
+				<div class="col-md-4 mt-4">
+					<a href="/admin/productView" class="text-decoration-none">
+						<div class="card card-sh">
+							<div class="card-body text-center text-primary">
+								<i class="fa-solid fa-eye fs-4"></i>
+								<h4>View Product</h4>
+
+							</div>
+						</div>
+					</a>
+				</div>
+
+				<div class="col-md-4 mt-4">
+					<a href="/admin/orders" class="text-decoration-none">
+						<div class="card card-sh">
+							<div class="card-body text-center text-success">
+								<i class="fa-brands fa-first-order-alt fs-4"></i>
+								<h4>Orders</h4>
+							</div>
+						</div>
+					</a>
+				</div>
+
+
+				<div class="col-md-4 mt-4" sec:authorize="hasRole('ROLE_SUPER_ADMIN')">
+					<a href="/admin/users?type=1" class="text-decoration-none">
+						<div class="card card-sh">
+							<div class="card-body text-center text-dark">
+								<i class="fa-solid fa-user fs-4"></i>
+								<h4>Users</h4>
+
+							</div>
+						</div>
+					</a>
+				</div>
+
+				<div class="col-md-4 mt-4" sec:authorize="hasRole('ROLE_SUPER_ADMIN')">
+					<a href="/admin/add-admin" class="text-decoration-none">
+						<div class="card card-sh">
+							<div class="card-body text-center text-danger">
+								<i class="fa-solid fa-user-tie fs-4"></i>
+								<h4>Add Admin</h4>
+
+							</div>
+						</div>
+					</a>
+				</div>
+				<div class="col-md-4 mt-4" sec:authorize="hasRole('ROLE_SUPER_ADMIN')">
+					<a href="/admin/users?type=2" class="text-decoration-none">
+						<div class="card card-sh">
+							<div class="card-body text-center text-dark">
+								<i class="fa-solid fa-user-tie fs-4"></i>
+								<h4>Admin</h4>
+
+							</div>
+						</div>
+					</a>
+				</div>
+			</div>
+		</div>
+	</section>
+
+</body>
+
+</html>
